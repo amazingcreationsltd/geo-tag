@@ -24,14 +24,6 @@
         extend: {
           fontFamily: {
             sans: ['Satoshi', 'sans-serif'],
-          },
-          colors: {
-            brand: {
-              50: '#eef2ff',
-              500: '#6366f1',
-              600: '#4f46e5',
-              700: '#4338ca',
-            }
           }
         }
       }
@@ -43,32 +35,23 @@
       font-family: 'Satoshi', sans-serif;
     }
     
-    /* Custom Glassmorphism Styles */
-    .glass-panel {
-      background: rgba(15, 23, 42, 0.75);
-      backdrop-filter: blur(16px);
-      -webkit-backdrop-filter: blur(16px);
-      border: 1px solid rgba(255, 255, 255, 0.1);
-    }
-    
     .glass-stamp-dark {
-      background: rgba(10, 15, 29, 0.65);
-      backdrop-filter: blur(20px) saturate(180%);
-      -webkit-backdrop-filter: blur(20px) saturate(180%);
-      border: 1px solid rgba(255, 255, 255, 0.15);
-      box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.6), inset 0 1px 0 0 rgba(255, 255, 255, 0.15);
+      background: rgba(28, 25, 23, 0.75);
+      backdrop-filter: blur(24px) saturate(180%);
+      -webkit-backdrop-filter: blur(24px) saturate(180%);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.6), inset 0 1px 0 0 rgba(255, 255, 255, 0.15);
     }
     
     .glass-stamp-light {
-      background: rgba(255, 255, 255, 0.7);
-      backdrop-filter: blur(20px) saturate(180%);
-      -webkit-backdrop-filter: blur(20px) saturate(180%);
-      border: 1px solid rgba(255, 255, 255, 0.4);
+      background: rgba(255, 255, 255, 0.8);
+      backdrop-filter: blur(24px) saturate(180%);
+      -webkit-backdrop-filter: blur(24px) saturate(180%);
+      border: 1px solid rgba(255, 255, 255, 0.5);
       color: #0f172a;
-      box-shadow: 0 20px 40px -15px rgba(0, 0, 0, 0.2), inset 0 1px 0 0 rgba(255, 255, 255, 0.6);
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25), inset 0 1px 0 0 rgba(255, 255, 255, 0.8);
     }
 
-    /* Custom Scrollbar */
     ::-webkit-scrollbar {
       width: 6px;
       height: 6px;
@@ -80,14 +63,11 @@
       background: rgba(255, 255, 255, 0.15);
       border-radius: 9999px;
     }
-    ::-webkit-scrollbar-thumb:hover {
-      background: rgba(255, 255, 255, 0.3);
-    }
   </style>
 </head>
 <body class="h-full flex flex-col antialiased selection:bg-indigo-500 selection:text-white">
 
-  <!-- Navigation Bar -->
+  <!-- Header -->
   <header class="h-16 border-b border-slate-800/80 bg-slate-950/80 backdrop-blur-md sticky top-0 z-50 flex items-center justify-between px-4 lg:px-8 shrink-0">
     <div class="flex items-center gap-3">
       <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-indigo-600 to-violet-500 flex items-center justify-center shadow-lg shadow-indigo-500/20 text-white">
@@ -109,24 +89,24 @@
 
       <button id="downloadBtn" class="inline-flex items-center gap-2 px-5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-semibold transition shadow-lg shadow-indigo-600/25 active:scale-95 disabled:opacity-50 disabled:pointer-events-none">
         <ion-icon name="download-outline" class="text-lg"></ion-icon>
-        <span>Export Full Size</span>
+        <span>Export 100% Full Resolution</span>
       </button>
     </div>
   </header>
 
-  <!-- Main Container -->
+  <!-- Workspace -->
   <main class="flex-1 flex flex-col lg:flex-row overflow-hidden">
     
-    <!-- Left / Top: Interactive Workspace Preview -->
-    <section class="flex-1 bg-slate-900/50 p-4 sm:p-6 lg:p-8 flex items-center justify-center overflow-auto relative min-h-[350px]">
+    <!-- Preview Area -->
+    <section class="flex-1 bg-slate-900/40 p-4 sm:p-6 lg:p-8 flex items-center justify-center overflow-auto relative min-h-[350px]">
       
-      <!-- Placeholder Screen -->
+      <!-- Upload Empty Prompt -->
       <div id="emptyState" class="text-center max-w-sm p-8 rounded-3xl border-2 border-dashed border-slate-800 flex flex-col items-center justify-center transition-all hover:border-slate-700 cursor-pointer" onclick="document.getElementById('imageInput').click()">
         <div class="w-16 h-16 rounded-2xl bg-slate-800/80 flex items-center justify-center text-indigo-400 mb-4 shadow-inner">
           <ion-icon name="image-outline" class="text-3xl"></ion-icon>
         </div>
         <h3 class="text-base font-semibold text-slate-200 mb-1">Upload a GPS-tagged photo</h3>
-        <p class="text-xs text-slate-400 mb-5 leading-relaxed">Select a high-res photo from your phone or camera to auto-read GPS coordinates and timestamp.</p>
+        <p class="text-xs text-slate-400 mb-5 leading-relaxed">Select a photo from your phone or camera to auto-read GPS coordinates and timestamp.</p>
         <span class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-indigo-600/10 text-indigo-400 text-xs font-semibold border border-indigo-500/20">
           <ion-icon name="add-outline" class="text-base"></ion-icon> Browse Files
         </span>
@@ -136,40 +116,40 @@
       <div id="previewContainer" class="hidden relative max-w-full max-h-full rounded-2xl overflow-hidden shadow-2xl border border-slate-800/80 select-none">
         <img id="previewImage" class="max-w-full max-h-[72vh] object-contain block mx-auto rounded-xl" alt="Preview Image">
 
-        <!-- Overlay Stamp (Dynamic Mirror) -->
-        <div id="liveStamp" class="absolute transition-all duration-200 pointer-events-none glass-stamp-dark rounded-2xl p-4 flex flex-col gap-2.5 max-w-sm sm:max-w-md">
+        <!-- Overlay Stamp (WYSIWYG) -->
+        <div id="liveStamp" class="absolute transition-all duration-150 pointer-events-none glass-stamp-dark rounded-3xl p-5 flex flex-col gap-3.5 min-w-[340px] max-w-[440px]">
           
-          <!-- Top Row: Location Header -->
-          <div class="flex items-start gap-2.5">
-            <div id="stampIconWrapper" class="w-8 h-8 rounded-lg bg-indigo-500/20 border border-indigo-500/30 flex items-center justify-center text-indigo-400 shrink-0 mt-0.5">
-              <ion-icon name="location-sharp" class="text-lg"></ion-icon>
+          <!-- Top Row -->
+          <div class="flex items-center gap-3.5">
+            <div id="stampIconWrapper" class="w-12 h-12 rounded-2xl bg-indigo-500/20 border border-indigo-500/30 flex items-center justify-center text-indigo-400 shrink-0 shadow-inner">
+              <ion-icon name="location" class="text-2xl"></ion-icon>
             </div>
-            <div class="flex-1 min-w-0">
-              <h4 id="stampCity" class="text-sm font-bold tracking-tight truncate leading-snug">New York</h4>
-              <p id="stampAddress" class="text-[11px] text-slate-300/80 truncate leading-snug">Manhattan, 5th Avenue</p>
+            <div class="flex-1 min-w-0 pr-2">
+              <h4 id="stampCity" class="text-lg font-bold tracking-tight truncate leading-tight text-white">Jorhat West</h4>
+              <p id="stampAddress" class="text-xs text-slate-300 font-medium truncate leading-tight mt-1">Assam</p>
             </div>
           </div>
 
           <!-- Divider -->
-          <div class="h-px bg-white/10 my-0.5"></div>
+          <div class="h-px bg-white/10"></div>
 
-          <!-- Bottom Grid: Coordinates & Details -->
-          <div class="grid grid-cols-2 gap-2 text-[10px]">
-            <div class="flex items-center gap-1.5 truncate">
-              <ion-icon name="navigate-circle-outline" class="text-indigo-400 text-xs shrink-0"></ion-icon>
-              <span id="stampCoords" class="truncate font-medium">40.7128° N, 74.0060° W</span>
+          <!-- Bottom Grid -->
+          <div class="grid grid-cols-2 gap-x-5 gap-y-2.5 text-xs font-medium">
+            <div class="flex items-center gap-2 truncate text-slate-200">
+              <ion-icon name="navigate-circle-outline" class="text-indigo-400 text-base shrink-0"></ion-icon>
+              <span id="stampCoords" class="truncate font-semibold">26.7240° N, 94.0759° E</span>
             </div>
-            <div class="flex items-center gap-1.5 truncate justify-end">
-              <ion-icon name="calendar-outline" class="text-indigo-400 text-xs shrink-0"></ion-icon>
-              <span id="stampDateTime" class="truncate font-medium">Aug 20, 2026 14:32</span>
+            <div class="flex items-center gap-2 truncate justify-end text-slate-200">
+              <ion-icon name="calendar-outline" class="text-indigo-400 text-base shrink-0"></ion-icon>
+              <span id="stampDateTime" class="truncate font-semibold">Aug 20, 2026, 10:48</span>
             </div>
-            <div class="flex items-center gap-1.5 truncate">
-              <ion-icon name="speedometer-outline" class="text-indigo-400 text-xs shrink-0"></ion-icon>
-              <span id="stampAlt" class="truncate text-slate-400">Alt: 24m</span>
+            <div class="flex items-center gap-2 truncate text-slate-400">
+              <ion-icon name="speedometer-outline" class="text-indigo-400 text-base shrink-0"></ion-icon>
+              <span id="stampAlt" class="truncate">Alt: 43m</span>
             </div>
-            <div class="flex items-center gap-1.5 truncate justify-end">
-              <ion-icon name="bookmark-outline" class="text-indigo-400 text-xs shrink-0"></ion-icon>
-              <span id="stampNote" class="truncate text-slate-400">GeoStamp Pro</span>
+            <div class="flex items-center gap-2 truncate justify-end text-slate-400">
+              <ion-icon name="bookmark-outline" class="text-indigo-400 text-base shrink-0"></ion-icon>
+              <span id="stampNote" class="truncate">GeoStamp Pro</span>
             </div>
           </div>
 
@@ -177,71 +157,64 @@
       </div>
     </section>
 
-    <!-- Right / Bottom: Metadata & Design Editor Panel -->
+    <!-- Editor Settings Panel -->
     <aside class="w-full lg:w-96 border-t lg:border-t-0 lg:border-l border-slate-800 bg-slate-950 flex flex-col shrink-0 h-[48vh] lg:h-auto overflow-y-auto">
-      
-      <!-- Panel Header -->
       <div class="p-5 border-b border-slate-800/80 sticky top-0 bg-slate-950/90 backdrop-blur z-10 flex items-center justify-between">
-        <h2 class="text-sm font-bold uppercase tracking-wider text-slate-400 flex items-center gap-2">
+        <h2 class="text-xs font-bold uppercase tracking-wider text-slate-400 flex items-center gap-2">
           <ion-icon name="options-outline" class="text-base text-indigo-400"></ion-icon> Geotag Configuration
         </h2>
-        <button id="fetchCurrentGeoBtn" title="Use Current Device Location" class="text-xs px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 flex items-center gap-1.5 transition border border-slate-700">
-          <ion-icon name="locate-outline"></ion-icon> My Location
+        <button id="fetchCurrentGeoBtn" class="text-xs px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 flex items-center gap-1.5 transition border border-slate-700">
+          <ion-icon name="locate-outline"></ion-icon> Current Location
         </button>
       </div>
 
-      <!-- Controls Form -->
       <div class="p-5 space-y-6">
-
-        <!-- Geocoding Status / Alert -->
         <div id="statusBadge" class="hidden p-3 rounded-xl bg-slate-900 border text-xs leading-relaxed"></div>
 
-        <!-- Section 1: Location Details -->
+        <!-- Section 1 -->
         <div class="space-y-3">
           <h3 class="text-xs font-bold uppercase text-slate-500 tracking-wider">Location Metadata</h3>
           
           <div>
-            <label class="block text-xs font-medium text-slate-300 mb-1">City / Landmark</label>
-            <input type="text" id="inputCity" placeholder="e.g. San Francisco" class="w-full bg-slate-900 border border-slate-800 rounded-xl px-3.5 py-2 text-sm text-slate-100 placeholder-slate-500 focus:outline-none focus:border-indigo-500 transition">
+            <label class="block text-xs font-medium text-slate-300 mb-1">City / Region / Landmark</label>
+            <input type="text" id="inputCity" placeholder="e.g. Jorhat West" class="w-full bg-slate-900 border border-slate-800 rounded-xl px-3.5 py-2 text-sm text-slate-100 focus:outline-none focus:border-indigo-500 transition">
           </div>
 
           <div>
-            <label class="block text-xs font-medium text-slate-300 mb-1">Detailed Address / Subtitle</label>
-            <input type="text" id="inputAddress" placeholder="e.g. Golden Gate Bridge, CA" class="w-full bg-slate-900 border border-slate-800 rounded-xl px-3.5 py-2 text-sm text-slate-100 placeholder-slate-500 focus:outline-none focus:border-indigo-500 transition">
+            <label class="block text-xs font-medium text-slate-300 mb-1">State / Country / Subtitle</label>
+            <input type="text" id="inputAddress" placeholder="e.g. Assam" class="w-full bg-slate-900 border border-slate-800 rounded-xl px-3.5 py-2 text-sm text-slate-100 focus:outline-none focus:border-indigo-500 transition">
           </div>
 
           <div class="grid grid-cols-2 gap-3">
             <div>
               <label class="block text-xs font-medium text-slate-300 mb-1">Latitude</label>
-              <input type="number" step="any" id="inputLat" placeholder="37.7749" class="w-full bg-slate-900 border border-slate-800 rounded-xl px-3.5 py-2 text-sm text-slate-100 placeholder-slate-500 focus:outline-none focus:border-indigo-500 transition">
+              <input type="number" step="any" id="inputLat" placeholder="26.7240" class="w-full bg-slate-900 border border-slate-800 rounded-xl px-3.5 py-2 text-sm text-slate-100 focus:outline-none focus:border-indigo-500 transition">
             </div>
             <div>
               <label class="block text-xs font-medium text-slate-300 mb-1">Longitude</label>
-              <input type="number" step="any" id="inputLon" placeholder="-122.4194" class="w-full bg-slate-900 border border-slate-800 rounded-xl px-3.5 py-2 text-sm text-slate-100 placeholder-slate-500 focus:outline-none focus:border-indigo-500 transition">
+              <input type="number" step="any" id="inputLon" placeholder="94.0759" class="w-full bg-slate-900 border border-slate-800 rounded-xl px-3.5 py-2 text-sm text-slate-100 focus:outline-none focus:border-indigo-500 transition">
             </div>
           </div>
 
           <div class="grid grid-cols-2 gap-3">
             <div>
               <label class="block text-xs font-medium text-slate-300 mb-1">Altitude</label>
-              <input type="text" id="inputAlt" placeholder="15m" class="w-full bg-slate-900 border border-slate-800 rounded-xl px-3.5 py-2 text-sm text-slate-100 placeholder-slate-500 focus:outline-none focus:border-indigo-500 transition">
+              <input type="text" id="inputAlt" placeholder="43m" class="w-full bg-slate-900 border border-slate-800 rounded-xl px-3.5 py-2 text-sm text-slate-100 focus:outline-none focus:border-indigo-500 transition">
             </div>
             <div>
-              <label class="block text-xs font-medium text-slate-300 mb-1">Custom Note / Tag</label>
-              <input type="text" id="inputNote" placeholder="GeoStamp Pro" class="w-full bg-slate-900 border border-slate-800 rounded-xl px-3.5 py-2 text-sm text-slate-100 placeholder-slate-500 focus:outline-none focus:border-indigo-500 transition">
+              <label class="block text-xs font-medium text-slate-300 mb-1">Custom Note / Brand</label>
+              <input type="text" id="inputNote" placeholder="GeoStamp Pro" class="w-full bg-slate-900 border border-slate-800 rounded-xl px-3.5 py-2 text-sm text-slate-100 focus:outline-none focus:border-indigo-500 transition">
             </div>
           </div>
 
-          <div class="pt-1">
-            <button id="reverseGeocodeBtn" class="w-full py-2 px-3 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-800 hover:border-slate-700 text-xs font-medium text-indigo-400 flex items-center justify-center gap-2 transition">
-              <ion-icon name="search-outline"></ion-icon> Reverse Geocode Coordinates
-            </button>
-          </div>
+          <button id="reverseGeocodeBtn" class="w-full py-2 px-3 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-800 hover:border-slate-700 text-xs font-medium text-indigo-400 flex items-center justify-center gap-2 transition">
+            <ion-icon name="search-outline"></ion-icon> Reverse Geocode from Coordinates
+          </button>
         </div>
 
         <div class="h-px bg-slate-800/80"></div>
 
-        <!-- Section 2: Timestamp -->
+        <!-- Section 2 -->
         <div class="space-y-3">
           <h3 class="text-xs font-bold uppercase text-slate-500 tracking-wider">Date & Time</h3>
           <div>
@@ -251,9 +224,9 @@
 
         <div class="h-px bg-slate-800/80"></div>
 
-        <!-- Section 3: Stamp Customization -->
+        <!-- Section 3 -->
         <div class="space-y-3">
-          <h3 class="text-xs font-bold uppercase text-slate-500 tracking-wider">Stamp Styling & Position</h3>
+          <h3 class="text-xs font-bold uppercase text-slate-500 tracking-wider">Stamp Styling & Layout</h3>
           
           <div class="grid grid-cols-2 gap-3">
             <div>
@@ -261,16 +234,16 @@
               <select id="selectPosition" class="w-full bg-slate-900 border border-slate-800 rounded-xl px-3 py-2 text-sm text-slate-100 focus:outline-none focus:border-indigo-500 transition">
                 <option value="bottom-left" selected>Bottom Left</option>
                 <option value="bottom-right">Bottom Right</option>
+                <option value="bottom-center">Bottom Center</option>
                 <option value="top-left">Top Left</option>
                 <option value="top-right">Top Right</option>
-                <option value="bottom-center">Bottom Center</option>
               </select>
             </div>
             <div>
               <label class="block text-xs font-medium text-slate-300 mb-1">Glass Theme</label>
               <select id="selectTheme" class="w-full bg-slate-900 border border-slate-800 rounded-xl px-3 py-2 text-sm text-slate-100 focus:outline-none focus:border-indigo-500 transition">
                 <option value="dark" selected>Obsidian Glass</option>
-                <option value="light">Frosted White</option>
+                <option value="light">Frosted Light</option>
               </select>
             </div>
           </div>
@@ -280,7 +253,7 @@
               <span>Stamp Scale Ratio</span>
               <span id="scaleVal" class="text-slate-400">100%</span>
             </div>
-            <input type="range" id="inputScale" min="70" max="150" value="100" class="w-full accent-indigo-500">
+            <input type="range" id="inputScale" min="60" max="150" value="100" class="w-full accent-indigo-500">
           </div>
         </div>
 
@@ -289,28 +262,24 @@
 
   </main>
 
-  <!-- Hidden Working Canvas for 1:1 Ultra High-Res Export -->
   <canvas id="exportCanvas" class="hidden"></canvas>
 
-  <!-- Application Logic -->
   <script>
-    // App State
     const state = {
       image: null,
       fileName: 'geotagged_photo.jpg',
-      city: 'Paris',
-      address: 'Eiffel Tower, Champ de Mars',
-      lat: 48.8584,
-      lon: 2.2945,
-      alt: '35m',
-      dateTime: new Date().toISOString().slice(0, 16),
+      city: 'Jorhat West',
+      address: 'Assam',
+      lat: 26.7240,
+      lon: 94.0759,
+      alt: '43m',
+      dateTime: '2026-08-20T10:48',
       note: 'GeoStamp Pro',
-      position: 'bottom-left',
+      position: 'bottom-center',
       theme: 'dark',
-      scale: 1
+      scale: 1.0
     };
 
-    // DOM References
     const imageInput = document.getElementById('imageInput');
     const emptyState = document.getElementById('emptyState');
     const previewContainer = document.getElementById('previewContainer');
@@ -320,7 +289,6 @@
     const exportCanvas = document.getElementById('exportCanvas');
     const statusBadge = document.getElementById('statusBadge');
 
-    // Input References
     const inputCity = document.getElementById('inputCity');
     const inputAddress = document.getElementById('inputAddress');
     const inputLat = document.getElementById('inputLat');
@@ -335,7 +303,6 @@
     const reverseGeocodeBtn = document.getElementById('reverseGeocodeBtn');
     const fetchCurrentGeoBtn = document.getElementById('fetchCurrentGeoBtn');
 
-    // Stamp Live Elements
     const stampCity = document.getElementById('stampCity');
     const stampAddress = document.getElementById('stampAddress');
     const stampCoords = document.getElementById('stampCoords');
@@ -344,22 +311,6 @@
     const stampNote = document.getElementById('stampNote');
     const stampIconWrapper = document.getElementById('stampIconWrapper');
 
-    // Initialize Form values
-    function initForm() {
-      inputCity.value = state.city;
-      inputAddress.value = state.address;
-      inputLat.value = state.lat;
-      inputLon.value = state.lon;
-      inputAlt.value = state.alt;
-      inputNote.value = state.note;
-      inputDateTime.value = state.dateTime;
-      selectPosition.value = state.position;
-      selectTheme.value = state.theme;
-      inputScale.value = 100;
-      updateLiveStamp();
-    }
-
-    // Format Decimal Degrees to Cardinal String
     function formatCoords(lat, lon) {
       if (lat === null || lon === null || isNaN(lat) || isNaN(lon)) return 'No Coordinates';
       const latDir = lat >= 0 ? 'N' : 'S';
@@ -367,7 +318,6 @@
       return `${Math.abs(lat).toFixed(4)}° ${latDir}, ${Math.abs(lon).toFixed(4)}° ${lonDir}`;
     }
 
-    // Format Date Time
     function formatPrettyDate(dtStr) {
       if (!dtStr) return '';
       const d = new Date(dtStr);
@@ -382,40 +332,32 @@
       });
     }
 
-    // Update Live UI Stamp
     function updateLiveStamp() {
       stampCity.textContent = state.city || 'Unknown Location';
-      stampAddress.textContent = state.address || 'No Address Provided';
+      stampAddress.textContent = state.address || 'No Address';
       stampCoords.textContent = formatCoords(parseFloat(state.lat), parseFloat(state.lon));
       stampDateTime.textContent = formatPrettyDate(state.dateTime);
       stampAlt.textContent = state.alt ? `Alt: ${state.alt}` : 'Alt: --';
-      stampNote.textContent = state.note || 'GeoStamp';
+      stampNote.textContent = state.note || 'GeoStamp Pro';
 
-      // Position logic
       liveStamp.style.top = '';
       liveStamp.style.bottom = '';
       liveStamp.style.left = '';
       liveStamp.style.right = '';
-      liveStamp.style.transform = `scale(${state.scale})`;
-      liveStamp.style.transformOrigin = state.position.replace('-', ' ');
-
-      const margin = '1.25rem';
+      
+      const margin = '1.5rem';
       switch (state.position) {
         case 'bottom-left':
           liveStamp.style.bottom = margin;
           liveStamp.style.left = margin;
+          liveStamp.style.transform = `scale(${state.scale})`;
+          liveStamp.style.transformOrigin = 'bottom left';
           break;
         case 'bottom-right':
           liveStamp.style.bottom = margin;
           liveStamp.style.right = margin;
-          break;
-        case 'top-left':
-          liveStamp.style.top = margin;
-          liveStamp.style.left = margin;
-          break;
-        case 'top-right':
-          liveStamp.style.top = margin;
-          liveStamp.style.right = margin;
+          liveStamp.style.transform = `scale(${state.scale})`;
+          liveStamp.style.transformOrigin = 'bottom right';
           break;
         case 'bottom-center':
           liveStamp.style.bottom = margin;
@@ -423,36 +365,57 @@
           liveStamp.style.transform = `translateX(-50%) scale(${state.scale})`;
           liveStamp.style.transformOrigin = 'bottom center';
           break;
+        case 'top-left':
+          liveStamp.style.top = margin;
+          liveStamp.style.left = margin;
+          liveStamp.style.transform = `scale(${state.scale})`;
+          liveStamp.style.transformOrigin = 'top left';
+          break;
+        case 'top-right':
+          liveStamp.style.top = margin;
+          liveStamp.style.right = margin;
+          liveStamp.style.transform = `scale(${state.scale})`;
+          liveStamp.style.transformOrigin = 'top right';
+          break;
       }
 
-      // Theme toggle
       if (state.theme === 'light') {
-        liveStamp.className = 'absolute transition-all duration-200 pointer-events-none glass-stamp-light rounded-2xl p-4 flex flex-col gap-2.5 max-w-xs sm:max-w-md shadow-2xl';
-        stampIconWrapper.className = 'w-8 h-8 rounded-lg bg-indigo-600 text-white flex items-center justify-center shrink-0 mt-0.5 shadow-md shadow-indigo-600/30';
-        stampCity.className = 'text-sm font-bold tracking-tight truncate leading-snug text-slate-900';
-        stampAddress.className = 'text-[11px] text-slate-600 truncate leading-snug';
-        stampAlt.className = 'truncate text-slate-500 font-medium';
-        stampNote.className = 'truncate text-slate-500 font-medium';
+        liveStamp.className = 'absolute transition-all duration-150 pointer-events-none glass-stamp-light rounded-3xl p-5 flex flex-col gap-3.5 min-w-[340px] max-w-[440px] shadow-2xl';
+        stampIconWrapper.className = 'w-12 h-12 rounded-2xl bg-indigo-600 text-white flex items-center justify-center shrink-0 shadow-md shadow-indigo-600/30';
+        stampCity.className = 'text-lg font-bold tracking-tight truncate leading-tight text-slate-900';
+        stampAddress.className = 'text-xs text-slate-600 font-medium truncate leading-tight mt-1';
+        stampAlt.className = 'truncate text-slate-500';
+        stampNote.className = 'truncate text-slate-500';
       } else {
-        liveStamp.className = 'absolute transition-all duration-200 pointer-events-none glass-stamp-dark rounded-2xl p-4 flex flex-col gap-2.5 max-w-xs sm:max-w-md shadow-2xl';
-        stampIconWrapper.className = 'w-8 h-8 rounded-lg bg-indigo-500/20 border border-indigo-500/30 flex items-center justify-center text-indigo-400 shrink-0 mt-0.5';
-        stampCity.className = 'text-sm font-bold tracking-tight truncate leading-snug text-white';
-        stampAddress.className = 'text-[11px] text-slate-300/80 truncate leading-snug';
+        liveStamp.className = 'absolute transition-all duration-150 pointer-events-none glass-stamp-dark rounded-3xl p-5 flex flex-col gap-3.5 min-w-[340px] max-w-[440px] shadow-2xl';
+        stampIconWrapper.className = 'w-12 h-12 rounded-2xl bg-indigo-500/20 border border-indigo-500/30 flex items-center justify-center text-indigo-400 shrink-0 shadow-inner';
+        stampCity.className = 'text-lg font-bold tracking-tight truncate leading-tight text-white';
+        stampAddress.className = 'text-xs text-slate-300 font-medium truncate leading-tight mt-1';
         stampAlt.className = 'truncate text-slate-400';
         stampNote.className = 'truncate text-slate-400';
       }
     }
 
-    // Convert EXIF GPS Coordinate format (Degrees, Minutes, Seconds) to Decimal
+    function initForm() {
+      inputCity.value = state.city;
+      inputAddress.value = state.address;
+      inputLat.value = state.lat;
+      inputLon.value = state.lon;
+      inputAlt.value = state.alt;
+      inputNote.value = state.note;
+      inputDateTime.value = state.dateTime;
+      selectPosition.value = state.position;
+      selectTheme.value = state.theme;
+      inputScale.value = 100;
+      updateLiveStamp();
+    }
+
     function convertDMSToDD(degrees, minutes, seconds, direction) {
       let dd = degrees + minutes / 60 + seconds / (60 * 60);
-      if (direction === 'S' || direction === 'W') {
-        dd = dd * -1;
-      }
+      if (direction === 'S' || direction === 'W') dd = dd * -1;
       return dd;
     }
 
-    // Show inline alert message
     function showStatus(msg, type = 'info') {
       statusBadge.className = `p-3 rounded-xl text-xs leading-relaxed flex items-center gap-2 border ${
         type === 'success' 
@@ -466,104 +429,78 @@
       statusBadge.classList.remove('hidden');
     }
 
-    // Reverse Geocode with OpenStreetMap Nominatim
     async function reverseGeocode(lat, lon) {
-      showStatus('Fetching location address from GPS...', 'info');
+      showStatus('Looking up location name...', 'info');
       try {
         const response = await fetch(`https://nominatim.openstreetmap.org/reverse?format=json&lat=${lat}&lon=${lon}&zoom=18&addressdetails=1`, {
           headers: { 'Accept-Language': 'en' }
         });
         const data = await response.json();
-        
         if (data && data.address) {
-          const addr = data.address;
-          const city = addr.city || addr.town || addr.village || addr.municipality || addr.county || 'Unknown Location';
-          const road = addr.road || addr.suburb || addr.neighbourhood || '';
-          const stateName = addr.state || addr.country || '';
-          const addressLine = [road, stateName].filter(Boolean).join(', ');
-
-          state.city = city;
-          state.address = addressLine || data.display_name.split(',').slice(0, 2).join(',');
-          
+          const a = data.address;
+          state.city = a.city || a.town || a.suburb || a.county || a.village || 'Location';
+          state.address = [a.state_district || a.county, a.state, a.country].filter(Boolean).slice(0, 2).join(', ');
           inputCity.value = state.city;
           inputAddress.value = state.address;
           updateLiveStamp();
-          showStatus(`Identified location: ${state.city}`, 'success');
-        } else {
-          showStatus('Location found, please refine name manually.', 'warning');
+          showStatus(`Location detected: ${state.city}, ${state.address}`, 'success');
         }
       } catch (err) {
-        console.warn('Geocoding error:', err);
-        showStatus('Offline or API limit reached. You can edit names manually.', 'warning');
+        showStatus('Manual entry enabled.', 'warning');
       }
     }
 
-    // Handle File Upload & EXIF Extraction
-    imageInput.addEventListener('change', function (e) {
+    imageInput.addEventListener('change', function(e) {
       const file = e.target.files[0];
       if (!file) return;
-
       state.fileName = file.name.replace(/\.[^/.]+$/, '') + '_geotagged.jpg';
 
       const reader = new FileReader();
-      reader.onload = function (event) {
+      reader.onload = function(evt) {
         const img = new Image();
-        img.onload = function () {
+        img.onload = function() {
           state.image = img;
           previewImage.src = img.src;
           emptyState.classList.add('hidden');
           previewContainer.classList.remove('hidden');
 
-          // Read EXIF Data
-          EXIF.getData(file, function () {
-            const latData = EXIF.getTag(this, 'GPSLatitude');
-            const latRef = EXIF.getTag(this, 'GPSLatitudeRef');
-            const lonData = EXIF.getTag(this, 'GPSLongitude');
-            const lonRef = EXIF.getTag(this, 'GPSLongitudeRef');
-            const altData = EXIF.getTag(this, 'GPSAltitude');
-            const dateTimeData = EXIF.getTag(this, 'DateTimeOriginal') || EXIF.getTag(this, 'DateTime');
+          EXIF.getData(file, function() {
+            const latD = EXIF.getTag(this, 'GPSLatitude');
+            const latR = EXIF.getTag(this, 'GPSLatitudeRef');
+            const lonD = EXIF.getTag(this, 'GPSLongitude');
+            const lonR = EXIF.getTag(this, 'GPSLongitudeRef');
+            const altD = EXIF.getTag(this, 'GPSAltitude');
+            const dtD = EXIF.getTag(this, 'DateTimeOriginal') || EXIF.getTag(this, 'DateTime');
 
-            let hasGps = false;
-
-            if (latData && lonData && latRef && lonRef) {
-              const lat = convertDMSToDD(latData[0], latData[1], latData[2], latRef);
-              const lon = convertDMSToDD(lonData[0], lonData[1], lonData[2], lonRef);
+            if (latD && lonD && latR && lonR) {
+              const lat = convertDMSToDD(latD[0], latD[1], latD[2], latR);
+              const lon = convertDMSToDD(lonD[0], lonD[1], lonD[2], lonR);
               state.lat = lat;
               state.lon = lon;
               inputLat.value = lat.toFixed(6);
               inputLon.value = lon.toFixed(6);
-              hasGps = true;
               reverseGeocode(lat, lon);
             }
-
-            if (altData !== undefined) {
-              const alt = typeof altData === 'number' ? Math.round(altData) : Math.round(altData.numerator / altData.denominator);
+            if (altD !== undefined) {
+              const alt = typeof altD === 'number' ? Math.round(altD) : Math.round(altD.numerator / altD.denominator);
               state.alt = `${alt}m`;
               inputAlt.value = state.alt;
             }
-
-            if (dateTimeData) {
-              // EXIF datetime format: "YYYY:MM:DD HH:MM:SS"
-              const parts = dateTimeData.split(' ');
-              if (parts.length === 2) {
-                const dateParts = parts[0].replace(/:/g, '-');
-                state.dateTime = `${dateParts}T${parts[1].substring(0, 5)}`;
+            if (dtD) {
+              const p = dtD.split(' ');
+              if (p.length === 2) {
+                state.dateTime = `${p[0].replace(/:/g, '-') }T${p[1].substring(0, 5)}`;
                 inputDateTime.value = state.dateTime;
               }
-            }
-
-            if (!hasGps) {
-              showStatus('No embedded GPS tags found in photo. You can manually enter or fetch your current location.', 'warning');
             }
             updateLiveStamp();
           });
         };
-        img.src = event.target.result;
+        img.src = evt.target.result;
       };
       reader.readAsDataURL(file);
     });
 
-    // Manual Event Listeners
     inputCity.addEventListener('input', e => { state.city = e.target.value; updateLiveStamp(); });
     inputAddress.addEventListener('input', e => { state.address = e.target.value; updateLiveStamp(); });
     inputLat.addEventListener('input', e => { state.lat = parseFloat(e.target.value) || 0; updateLiveStamp(); });
@@ -579,247 +516,261 @@
       updateLiveStamp();
     });
 
-    // Re-trigger reverse geocoding on button click
     reverseGeocodeBtn.addEventListener('click', () => {
-      const lat = parseFloat(inputLat.value);
-      const lon = parseFloat(inputLon.value);
-      if (!isNaN(lat) && !isNaN(lon)) {
-        reverseGeocode(lat, lon);
-      } else {
-        showStatus('Please specify valid latitude and longitude numbers first.', 'warning');
-      }
+      if (!isNaN(state.lat) && !isNaN(state.lon)) reverseGeocode(state.lat, state.lon);
     });
 
-    // Get current device GPS location
     fetchCurrentGeoBtn.addEventListener('click', () => {
-      if ('geolocation' in navigator) {
-        showStatus('Fetching device location...', 'info');
-        navigator.geolocation.getCurrentPosition(
-          pos => {
-            const { latitude, longitude, altitude } = pos.coords;
-            state.lat = latitude;
-            state.lon = longitude;
-            inputLat.value = latitude.toFixed(6);
-            inputLon.value = longitude.toFixed(6);
-            if (altitude) {
-              state.alt = `${Math.round(altitude)}m`;
-              inputAlt.value = state.alt;
-            }
-            updateLiveStamp();
-            reverseGeocode(latitude, longitude);
-          },
-          err => {
-            showStatus(`Location error: ${err.message}`, 'warning');
-          },
-          { enableHighAccuracy: true, timeout: 10000 }
-        );
-      } else {
-        showStatus('Geolocation is not supported by your browser.', 'warning');
+      if (navigator.geolocation) {
+        showStatus('Fetching device GPS...', 'info');
+        navigator.geolocation.getCurrentPosition(pos => {
+          state.lat = pos.coords.latitude;
+          state.lon = pos.coords.longitude;
+          inputLat.value = state.lat.toFixed(6);
+          inputLon.value = state.lon.toFixed(6);
+          if (pos.coords.altitude) {
+            state.alt = `${Math.round(pos.coords.altitude)}m`;
+            inputAlt.value = state.alt;
+          }
+          updateLiveStamp();
+          reverseGeocode(state.lat, state.lon);
+        });
       }
     });
 
-    // High-Resolution Export Engine
-    // Draws original uncompressed image to Canvas and creates vector-sharp overlay matching the exact design
-    downloadBtn.addEventListener('click', () => {
+    // Precise 1:1 Vector Ionicons & Canvas Stamp Generator
+    downloadBtn.addEventListener('click', async () => {
       if (!state.image) {
         alert('Please upload an image first!');
         return;
       }
 
+      await document.fonts.ready;
+
       const img = state.image;
       const canvas = exportCanvas;
       const ctx = canvas.getContext('2d');
 
-      // Set canvas to original image resolution
-      canvas.width = img.naturalWidth || img.width;
-      canvas.height = img.naturalHeight || img.height;
+      const W = img.naturalWidth || img.width;
+      const H = img.naturalHeight || img.height;
+      canvas.width = W;
+      canvas.height = H;
 
-      // Draw Base Image
-      ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+      // 1. Draw base photo
+      ctx.drawImage(img, 0, 0, W, H);
 
-      // Relative UI Scale calculation
-      // Basis: responsive stamp scales cleanly based on the shortest dimension of image
-      const baseDim = Math.min(canvas.width, canvas.height);
-      const scaleFactor = (baseDim / 1000) * state.scale;
+      // Relative UI Scale calibration
+      const minDim = Math.min(W, H);
+      const s = (minDim / 800) * state.scale; 
 
-      const stampPadding = 24 * scaleFactor;
-      const stampWidth = Math.min(520 * scaleFactor, canvas.width * 0.85);
-      const stampHeight = 150 * scaleFactor;
-      const borderRadius = 20 * scaleFactor;
-      const margin = 36 * scaleFactor;
+      const pad = 24 * s;
+      const cardW = Math.min(520 * s, W * 0.88);
+      const cardH = 175 * s;
+      const radius = 28 * s;
+      const margin = 36 * s;
 
-      let x = margin;
-      let y = canvas.height - stampHeight - margin;
+      let cardX = (W - cardW) / 2;
+      let cardY = H - cardH - margin;
 
-      switch (state.position) {
-        case 'bottom-left':
-          x = margin;
-          y = canvas.height - stampHeight - margin;
-          break;
-        case 'bottom-right':
-          x = canvas.width - stampWidth - margin;
-          y = canvas.height - stampHeight - margin;
-          break;
-        case 'top-left':
-          x = margin;
-          y = margin;
-          break;
-        case 'top-right':
-          x = canvas.width - stampWidth - margin;
-          y = margin;
-          break;
-        case 'bottom-center':
-          x = (canvas.width - stampWidth) / 2;
-          y = canvas.height - stampHeight - margin;
-          break;
+      if (state.position === 'bottom-left') {
+        cardX = margin;
+        cardY = H - cardH - margin;
+      } else if (state.position === 'bottom-right') {
+        cardX = W - cardW - margin;
+        cardY = H - cardH - margin;
+      } else if (state.position === 'top-left') {
+        cardX = margin;
+        cardY = margin;
+      } else if (state.position === 'top-right') {
+        cardX = W - cardW - margin;
+        cardY = margin;
       }
 
-      // 1. Draw Glassmorphism Card Background
-      ctx.save();
-      
-      // Shadow
-      ctx.shadowColor = state.theme === 'light' ? 'rgba(0, 0, 0, 0.2)' : 'rgba(0, 0, 0, 0.6)';
-      ctx.shadowBlur = 35 * scaleFactor;
-      ctx.shadowOffsetY = 15 * scaleFactor;
-
-      // Rounded Rect Path
-      function drawRoundedRect(ctx, x, y, width, height, radius) {
+      function roundRect(x, y, w, h, r) {
         ctx.beginPath();
-        ctx.moveTo(x + radius, y);
-        ctx.lineTo(x + width - radius, y);
-        ctx.quadraticCurveTo(x + width, y, x + width, y + radius);
-        ctx.lineTo(x + width, y + height - radius);
-        ctx.quadraticCurveTo(x + width, y + height, x + width - radius, y + height);
-        ctx.lineTo(x + radius, y + height);
-        ctx.quadraticCurveTo(x, y + height, x, y + height - radius);
-        ctx.lineTo(x, y + radius);
-        ctx.quadraticCurveTo(x, y + x + radius, y); // Safe path
+        ctx.moveTo(x + r, y);
+        ctx.lineTo(x + w - r, y);
+        ctx.arcTo(x + w, y, x + w, y + r, r);
+        ctx.lineTo(x + w, y + h - r);
+        ctx.arcTo(x + w, y + h, x + w - r, y + h, r);
+        ctx.lineTo(x + r, y + h);
+        ctx.arcTo(x, y + h, x, y + h - r, r);
+        ctx.lineTo(x, y + r);
+        ctx.arcTo(x, y, x + r, y, r);
         ctx.closePath();
       }
 
-      // Exact rounded rect drawing
-      ctx.beginPath();
-      ctx.roundRect 
-        ? ctx.roundRect(x, y, stampWidth, stampHeight, borderRadius) 
-        : drawRoundedRect(ctx, x, y, stampWidth, stampHeight, borderRadius);
+      // 2. Card Background with Warm Dark Frosted Glass
+      ctx.save();
+      ctx.shadowColor = state.theme === 'light' ? 'rgba(0, 0, 0, 0.25)' : 'rgba(0, 0, 0, 0.65)';
+      ctx.shadowBlur = 45 * s;
+      ctx.shadowOffsetY = 20 * s;
 
-      if (state.theme === 'light') {
-        ctx.fillStyle = 'rgba(255, 255, 255, 0.85)';
-        ctx.fill();
-        ctx.shadowColor = 'transparent';
-        ctx.lineWidth = 1.5 * scaleFactor;
-        ctx.strokeStyle = 'rgba(255, 255, 255, 0.9)';
-        ctx.stroke();
-      } else {
-        ctx.fillStyle = 'rgba(10, 15, 29, 0.82)';
-        ctx.fill();
-        ctx.shadowColor = 'transparent';
-        ctx.lineWidth = 1.5 * scaleFactor;
-        ctx.strokeStyle = 'rgba(255, 255, 255, 0.18)';
-        ctx.stroke();
-      }
+      roundRect(cardX, cardY, cardW, cardH, radius);
+      ctx.fillStyle = state.theme === 'light' ? 'rgba(255, 255, 255, 0.82)' : 'rgba(28, 25, 23, 0.78)';
+      ctx.fill();
+
+      // Border Glow
+      ctx.shadowColor = 'transparent';
+      ctx.lineWidth = 1.5 * s;
+      ctx.strokeStyle = state.theme === 'light' ? 'rgba(255, 255, 255, 0.9)' : 'rgba(255, 255, 255, 0.16)';
+      ctx.stroke();
       ctx.restore();
 
-      // 2. Draw Stamp Icon Box
-      const iconBoxSize = 38 * scaleFactor;
-      const iconBoxX = x + stampPadding;
-      const iconBoxY = y + stampPadding;
-      const iconBoxRadius = 10 * scaleFactor;
+      // 3. Main Location Icon Box
+      const iconBoxSize = 48 * s;
+      const iconBoxX = cardX + pad;
+      const iconBoxY = cardY + pad;
+      const iconBoxR = 16 * s;
 
       ctx.save();
-      ctx.beginPath();
-      ctx.roundRect 
-        ? ctx.roundRect(iconBoxX, iconBoxY, iconBoxSize, iconBoxSize, iconBoxRadius) 
-        : drawRoundedRect(ctx, iconBoxX, iconBoxY, iconBoxSize, iconBoxSize, iconBoxRadius);
-      ctx.fillStyle = state.theme === 'light' ? '#4f46e5' : 'rgba(99, 102, 241, 0.25)';
+      roundRect(iconBoxX, iconBoxY, iconBoxSize, iconBoxSize, iconBoxR);
+      ctx.fillStyle = state.theme === 'light' ? '#4f46e5' : 'rgba(99, 102, 241, 0.22)';
       ctx.fill();
       if (state.theme !== 'light') {
-        ctx.strokeStyle = 'rgba(99, 102, 241, 0.5)';
-        ctx.lineWidth = 1 * scaleFactor;
+        ctx.strokeStyle = 'rgba(99, 102, 241, 0.4)';
+        ctx.lineWidth = 1.2 * s;
         ctx.stroke();
       }
 
-      // Draw Location Marker Icon (Vector Path)
+      // Location Pin Vector (Ionicons `location` style)
+      const cx = iconBoxX + iconBoxSize / 2;
+      const cy = iconBoxY + iconBoxSize / 2 - 2.5 * s;
+      const pinR = 8.5 * s;
+
       ctx.fillStyle = state.theme === 'light' ? '#ffffff' : '#818cf8';
       ctx.beginPath();
-      const pinCenterX = iconBoxX + iconBoxSize / 2;
-      const pinCenterY = iconBoxY + iconBoxSize / 2 - 2 * scaleFactor;
-      const pinRadius = 6 * scaleFactor;
-      ctx.arc(pinCenterX, pinCenterY, pinRadius, Math.PI * 0.9, Math.PI * 2.1, false);
-      ctx.lineTo(pinCenterX, pinCenterY + 9 * scaleFactor);
+      ctx.arc(cx, cy, pinR, Math.PI * 0.82, Math.PI * 2.18, false);
+      ctx.lineTo(cx, cy + 13 * s);
       ctx.closePath();
       ctx.fill();
 
-      // Inner dot of pin
-      ctx.fillStyle = state.theme === 'light' ? '#4f46e5' : '#0a0f1d';
+      // Pin center cutout
+      ctx.fillStyle = state.theme === 'light' ? '#4f46e5' : '#1c1917';
       ctx.beginPath();
-      ctx.arc(pinCenterX, pinCenterY, 2.5 * scaleFactor, 0, Math.PI * 2);
+      ctx.arc(cx, cy, 3.5 * s, 0, Math.PI * 2);
       ctx.fill();
       ctx.restore();
 
-      // 3. Draw Typography
-      const textStartX = iconBoxX + iconBoxSize + (14 * scaleFactor);
-      const textMaxWidth = stampWidth - (textStartX - x) - stampPadding;
+      // 4. Header Titles
+      const textX = iconBoxX + iconBoxSize + (14 * s);
+      const textMaxW = cardW - (textX - cardX) - pad;
 
-      // City / Title
       ctx.save();
-      ctx.font = `700 ${18 * scaleFactor}px Satoshi, sans-serif`;
+      // City (Bold 700)
+      ctx.font = `700 ${22 * s}px Satoshi, -apple-system, sans-serif`;
       ctx.fillStyle = state.theme === 'light' ? '#0f172a' : '#ffffff';
-      ctx.fillText(state.city || 'Unknown Location', textStartX, iconBoxY + 16 * scaleFactor, textMaxWidth);
+      ctx.fillText(state.city || 'Unknown Location', textX, iconBoxY + 20 * s, textMaxW);
 
-      // Address / Subtitle
-      ctx.font = `500 ${12 * scaleFactor}px Satoshi, sans-serif`;
+      // Address (Medium 500)
+      ctx.font = `500 ${14 * s}px Satoshi, -apple-system, sans-serif`;
       ctx.fillStyle = state.theme === 'light' ? '#475569' : '#cbd5e1';
-      ctx.fillText(state.address || 'No Address', textStartX, iconBoxY + 33 * scaleFactor, textMaxWidth);
+      ctx.fillText(state.address || 'No Address', textX, iconBoxY + 41 * s, textMaxW);
 
       // Divider Line
-      const dividerY = iconBoxY + iconBoxSize + (14 * scaleFactor);
+      const divY = iconBoxY + iconBoxSize + (16 * s);
       ctx.beginPath();
-      ctx.moveTo(x + stampPadding, dividerY);
-      ctx.lineTo(x + stampWidth - stampPadding, dividerY);
+      ctx.moveTo(cardX + pad, divY);
+      ctx.lineTo(cardX + cardW - pad, divY);
       ctx.strokeStyle = state.theme === 'light' ? 'rgba(0, 0, 0, 0.08)' : 'rgba(255, 255, 255, 0.12)';
-      ctx.lineWidth = 1 * scaleFactor;
+      ctx.lineWidth = 1 * s;
       ctx.stroke();
 
-      // Coordinates & Extra Details Grid
-      const gridRow1Y = dividerY + (18 * scaleFactor);
-      const gridRow2Y = dividerY + (35 * scaleFactor);
-      const col1X = x + stampPadding;
-      const col2X = x + stampWidth / 2 + (10 * scaleFactor);
+      // 5. Grid Details with Exact Ionicons Vector Replicas
+      const col1X = cardX + pad;
+      const col2X = cardX + cardW / 2 + (12 * s);
+      const row1Y = divY + (22 * s);
+      const row2Y = divY + (44 * s);
 
-      ctx.font = `600 ${11 * scaleFactor}px Satoshi, sans-serif`;
-      ctx.fillStyle = state.theme === 'light' ? '#1e293b' : '#f1f5f9';
+      function drawVectorItem(type, label, x, y, isMuted) {
+        ctx.save();
+        const iconColor = '#818cf8';
+        const textColor = state.theme === 'light' 
+          ? (isMuted ? '#64748b' : '#1e293b') 
+          : (isMuted ? '#94a3b8' : '#f8fafc');
 
-      // Left Column: Coordinates
-      const coordStr = `📍 ${formatCoords(parseFloat(state.lat), parseFloat(state.lon))}`;
-      ctx.fillText(coordStr, col1X, gridRow1Y, (stampWidth / 2) - stampPadding);
+        ctx.strokeStyle = iconColor;
+        ctx.fillStyle = iconColor;
+        ctx.lineWidth = 1.6 * s;
+        ctx.lineCap = 'round';
+        ctx.lineJoin = 'round';
 
-      // Left Column: Altitude
-      ctx.font = `500 ${11 * scaleFactor}px Satoshi, sans-serif`;
-      ctx.fillStyle = state.theme === 'light' ? '#64748b' : '#94a3b8';
-      ctx.fillText(`⛰️ Alt: ${state.alt || '--'}`, col1X, gridRow2Y, (stampWidth / 2) - stampPadding);
+        const size = 15 * s;
+        const ix = x;
+        const iy = y - 11 * s;
 
-      // Right Column: Date & Time
-      ctx.font = `600 ${11 * scaleFactor}px Satoshi, sans-serif`;
-      ctx.fillStyle = state.theme === 'light' ? '#1e293b' : '#f1f5f9';
-      const dateStr = `📅 ${formatPrettyDate(state.dateTime)}`;
-      ctx.fillText(dateStr, col2X, gridRow1Y, (stampWidth / 2) - stampPadding);
+        // Vector Glyphs matching Ionicons
+        if (type === 'navigate-circle') {
+          // Circle outline
+          ctx.beginPath();
+          ctx.arc(ix + size / 2, iy + size / 2, size / 2 - 1 * s, 0, Math.PI * 2);
+          ctx.stroke();
+          // Compass Arrow
+          ctx.beginPath();
+          ctx.moveTo(ix + size * 0.72, iy + size * 0.28);
+          ctx.lineTo(ix + size * 0.32, iy + size * 0.52);
+          ctx.lineTo(ix + size * 0.48, iy + size * 0.68);
+          ctx.closePath();
+          ctx.fill();
+        } else if (type === 'calendar') {
+          // Rounded Calendar Body
+          ctx.strokeRect(ix + 1 * s, iy + 2 * s, size - 2 * s, size - 3 * s);
+          // Top binder rings
+          ctx.beginPath();
+          ctx.moveTo(ix + 4 * s, iy);
+          ctx.lineTo(ix + 4 * s, iy + 3 * s);
+          ctx.moveTo(ix + size - 4 * s, iy);
+          ctx.lineTo(ix + size - 4 * s, iy + 3 * s);
+          ctx.stroke();
+          // Inner grid line
+          ctx.beginPath();
+          ctx.moveTo(ix + 1 * s, iy + 6 * s);
+          ctx.lineTo(ix + size - 1 * s, iy + 6 * s);
+          ctx.stroke();
+        } else if (type === 'speedometer') {
+          // Gauge Arc
+          ctx.beginPath();
+          ctx.arc(ix + size / 2, iy + size / 2 + 1 * s, size / 2 - 1.5 * s, Math.PI * 0.8, Math.PI * 2.2);
+          ctx.stroke();
+          // Needle
+          ctx.beginPath();
+          ctx.moveTo(ix + size / 2, iy + size / 2 + 1 * s);
+          ctx.lineTo(ix + size / 2 + 3 * s, iy + size / 2 - 3 * s);
+          ctx.stroke();
+        } else if (type === 'bookmark') {
+          // Ribbon Bookmark
+          ctx.beginPath();
+          ctx.moveTo(ix + 3 * s, iy + 1 * s);
+          ctx.lineTo(ix + size - 3 * s, iy + 1 * s);
+          ctx.lineTo(ix + size - 3 * s, iy + size - 1 * s);
+          ctx.lineTo(ix + size / 2, iy + size - 4.5 * s);
+          ctx.lineTo(ix + 3 * s, iy + size - 1 * s);
+          ctx.closePath();
+          ctx.stroke();
+        }
 
-      // Right Column: Note / Tag
-      ctx.font = `500 ${11 * scaleFactor}px Satoshi, sans-serif`;
-      ctx.fillStyle = state.theme === 'light' ? '#64748b' : '#94a3b8';
-      ctx.fillText(`🏷️ ${state.note || 'GeoStamp Pro'}`, col2X, gridRow2Y, (stampWidth / 2) - stampPadding);
+        // Label Typography
+        ctx.font = `${isMuted ? '500' : '600'} ${13 * s}px Satoshi, -apple-system, sans-serif`;
+        ctx.fillStyle = textColor;
+        ctx.fillText(label, x + size + (8 * s), y, (cardW / 2) - pad - size);
+        ctx.restore();
+      }
+
+      // Render 2x2 Clean Details
+      drawVectorItem('navigate-circle', formatCoords(parseFloat(state.lat), parseFloat(state.lon)), col1X, row1Y, false);
+      drawVectorItem('calendar', formatPrettyDate(state.dateTime), col2X, row1Y, false);
+      drawVectorItem('speedometer', `Alt: ${state.alt || '--'}`, col1X, row2Y, true);
+      drawVectorItem('bookmark', state.note || 'GeoStamp Pro', col2X, row2Y, true);
 
       ctx.restore();
 
-      // Trigger High Resolution Download
+      // Trigger Clean Export
       const link = document.createElement('a');
       link.download = state.fileName;
-      link.href = canvas.toDataURL('image/jpeg', 0.95);
+      link.href = canvas.toDataURL('image/jpeg', 0.96);
       link.click();
     });
 
-    // Run initial form setup
     initForm();
   </script>
 </body>
